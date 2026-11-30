@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Calculator — Days Between Dates | ToolKhaf</title>
+<meta name="description" content="Free date calculator. Find how many days are between two dates, or add and subtract days from any date. No sign-up.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Date Calculator — Days Between Dates", "url": "https://toolkhaf.github.io/date-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free date calculator. Find how many days are between two dates, or add and subtract days from any date."}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); margin-bottom: 18px; }
+  .tool h2 { font-size: 18px; margin-bottom: 10px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input, select { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus, select:focus { border-color: #1450a0; }
+  .btn { margin-top: 16px; padding: 12px 26px; font-size: 15px; font-weight: 700; color: #fff; background: #1450a0; border: none; border-radius: 999px; cursor: pointer; }
+  .btn:hover { background: #0f2a5c; }
+  .ans { display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: #e8eef7; text-align: center; font-size: 18px; font-weight: 700; color: #1450a0; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>Date Calculator</h1>
+  <p class="sub">Days between dates, and add or subtract days from any date.</p>
+  <div class="tool">
+    <h2>Days between two dates</h2>
+    <label for="d1">From</label>
+    <input type="date" id="d1">
+    <label for="d2">To</label>
+    <input type="date" id="d2">
+    <button class="btn" onclick="between()">Calculate days</button>
+    <div class="ans" id="a1"></div>
+  </div>
+  <div class="tool">
+    <h2>Add or subtract days</h2>
+    <label for="d3">Start date</label>
+    <input type="date" id="d3">
+    <label for="n">Days</label>
+    <input type="number" id="n" placeholder="e.g. 30" value="30">
+    <label for="dir">Direction</label>
+    <select id="dir"><option value="1">Add days</option><option value="-1">Subtract days</option></select>
+    <button class="btn" onclick="addDays()">Calculate date</button>
+    <div class="ans" id="a2"></div>
+  </div>
+  <div class="info">
+    <h2>What is it for?</h2>
+    <p>Count down to a trip, a wedding or an exam. Work out a deadline — "30 days from today" — or check how long it has been since an event. Visa applicants often use it to count days of stay.</p>
+  </div>
+</div>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+<script>
+function show(id, text) { var el = document.getElementById(id); el.textContent = text; el.style.display = "block"; }
+function fmtDate(d) { return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+function between() {
+  var v1 = document.getElementById("d1").value, v2 = document.getElementById("d2").value;
+  if (!v1 || !v2) { alert("Pick both dates."); return; }
+  var a = new Date(v1 + "T00:00:00"), b = new Date(v2 + "T00:00:00");
+  var days = Math.round((b - a) / 86400000);
+  var abs = Math.abs(days);
+  var weeks = (abs / 7).toFixed(1);
+  show("a1", abs.toLocaleString() + " day" + (abs === 1 ? "" : "s") + " (" + weeks + " weeks)" + (days < 0 ? " — the second date is before the first." : ""));
+}
+function addDays() {
+  var v = document.getElementById("d3").value;
+  var n = parseInt(document.getElementById("n").value, 10);
+  if (!v || isNaN(n)) { alert("Pick a date and enter the days."); return; }
+  var dir = parseInt(document.getElementById("dir").value, 10);
+  var d = new Date(v + "T00:00:00");
+  d.setDate(d.getDate() + dir * n);
+  show("a2", (dir > 0 ? n + " days after " : n + " days before ") + fmtDate(new Date(v + "T00:00:00")) + " is " + fmtDate(d));
+}
+</script>
+</body>
+</html>

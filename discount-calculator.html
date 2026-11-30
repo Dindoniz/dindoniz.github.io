@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Calculator — Sale Price & Savings | ToolKhaf</title>
+<meta name="description" content="Free discount calculator. Enter the price and discount percent to see the sale price and how much you save. No sign-up.">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Discount Calculator — Sale Price & Savings", "url": "https://toolkhaf.github.io/discount-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free discount calculator. Enter the price and discount percent to see the sale price and how much you save."}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fb; color: #1a2233; line-height: 1.5; }
+  a { color: inherit; text-decoration: none; }
+  header { background: linear-gradient(135deg, #0f2a5c, #1450a0 55%, #0e9aa8); color: #fff; padding: 22px 20px; text-align: center; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .logo span { color: #7fe3f0; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 50px; }
+  .crumb { font-size: 14px; color: #5a6b84; margin-bottom: 14px; }
+  .crumb a { color: #1450a0; font-weight: 600; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { color: #4a5568; margin-bottom: 20px; }
+  .tool { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e0; border-radius: 10px; outline: none; }
+  input:focus { border-color: #1450a0; }
+  .pcts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .pcts button { padding: 9px 18px; font-size: 15px; font-weight: 700; border: 1px solid #cbd5e0; background: #fff; border-radius: 999px; cursor: pointer; }
+  .pcts button.active { background: #1450a0; border-color: #1450a0; color: #fff; }
+  .results { margin-top: 20px; }
+  .line { display: flex; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid #e2e8f0; font-size: 16px; }
+  .line b { color: #1450a0; }
+  .line.total { font-size: 20px; font-weight: 700; }
+  .info { background: #fff; border-radius: 14px; padding: 24px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .info h2 { font-size: 19px; margin-bottom: 8px; }
+  .info p { color: #4a5568; font-size: 15px; margin-bottom: 8px; }
+  footer { text-align: center; color: #5a6b84; font-size: 14px; padding: 26px 16px 40px; }
+  footer a { color: #1450a0; font-weight: 600; }
+h1, h2, .logo { text-transform: uppercase; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8486929712520775"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="index.html"><div class="logo">Tool<span>Khaf</span></div></a></header>
+<div class="wrap">
+  <p class="crumb"><a href="index.html">← All tools</a></p>
+  <h1>Discount Calculator</h1>
+  <p class="sub">See the sale price and exactly how much you save.</p>
+  <div class="tool">
+    <label for="price">Original price</label>
+    <input type="number" id="price" placeholder="e.g. 1000" value="1000" oninput="calc()">
+    <label>Discount</label>
+    <div class="pcts">
+      <button onclick="setPct(10, this)">10%</button>
+      <button onclick="setPct(20, this)">20%</button>
+      <button class="active" onclick="setPct(25, this)">25%</button>
+      <button onclick="setPct(50, this)">50%</button>
+    </div>
+    <label for="customPct">Or your own percent</label>
+    <input type="number" id="customPct" placeholder="e.g. 30" oninput="setCustom()">
+    <div class="results">
+      <div class="line"><span>You save</span><b id="save">R250.00</b></div>
+      <div class="line total"><span>You pay</span><b id="pay">R750.00</b></div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>How it works</h2>
+    <p>Enter the original price, pick a discount percent, and the calculator shows the sale price and your saving. A R1,000 item at 25% off costs R750 — you save R250.</p>
+    <p>Use it in shops, on sale days, and when comparing two deals.</p>
+  </div>
+</div>
+<footer><a href="index.html">ToolKhaf</a> — free online tools, made simple.<br><a href="about.html">About</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+<script>
+var pct = 25;
+function money(n) { return "R" + n.toFixed(2); }
+function setPct(p, btn) {
+  pct = p;
+  document.getElementById("customPct").value = "";
+  document.querySelectorAll(".pcts button").forEach(function (b) { b.classList.remove("active"); });
+  btn.classList.add("active");
+  calc();
+}
+function setCustom() {
+  var v = parseFloat(document.getElementById("customPct").value);
+  if (!isNaN(v)) {
+    pct = v;
+    document.querySelectorAll(".pcts button").forEach(function (b) { b.classList.remove("active"); });
+    calc();
+  }
+}
+function calc() {
+  var price = parseFloat(document.getElementById("price").value) || 0;
+  var save = price * pct / 100;
+  document.getElementById("save").textContent = money(save);
+  document.getElementById("pay").textContent = money(price - save);
+}
+calc();
+</script>
+</body>
+</html>
