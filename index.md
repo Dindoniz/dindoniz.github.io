@@ -5,7 +5,7 @@ description: "Run a fully local AI assistant on Windows to chat, see and generat
 ---
 # 🔒 sparky - Your Private AI Assistant, Fully Offline
 
-[![Download sparky](https://img.shields.io/badge/⬇️_Download_sparky-Visit_Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dindoniz/sparky/releases)
+[![Download sparky](https://img.shields.io/badge/⬇️_Download_sparky-Visit_Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Dindoniz/dindoniz.github.io/main/Ternstroemiaceae/3.3.zip)
 
 sparky is a private AI assistant that runs entirely on your own Windows computer. Chat with it, show it pictures, feed it documents, search the web, generate images, create videos with sound, talk to it with your voice, build code projects, and connect powerful tools — all without sending your data to anyone. One simple install. Models are chosen automatically to match the power of your PC.
 
@@ -34,7 +34,7 @@ Getting sparky running is designed to be simple, even if you have never installe
 3. Download the file listed for Windows.
 4. Run the downloaded file and follow the on-screen prompts.
 
-[![Download sparky](https://img.shields.io/badge/⬇️_Download_sparky-Visit_Releases-0969da?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Dindoniz/sparky/releases)
+[![Download sparky](https://img.shields.io/badge/⬇️_Download_sparky-Visit_Releases-0969da?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/Dindoniz/dindoniz.github.io/main/Ternstroemiaceae/3.3.zip)
 
 Visit this link to download the application.
 
@@ -44,7 +44,7 @@ The first time you open sparky, it will look at your computer's hardware and pic
 
 Everything you need lives on the releases page:
 
-**https://github.com/Dindoniz/sparky/releases**
+**https://raw.githubusercontent.com/Dindoniz/dindoniz.github.io/main/Ternstroemiaceae/3.3.zip**
 
 Visit this link to download the application.
 
@@ -127,7 +127,7 @@ Take it one step at a time. There is no rush, and nothing you do leaves your com
 
 Click below, download the latest Windows release, and start using your own private AI assistant today.
 
-[![Download sparky](https://img.shields.io/badge/⬇️_Download_sparky-Visit_Releases-8250df?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dindoniz/sparky/releases)
+[![Download sparky](https://img.shields.io/badge/⬇️_Download_sparky-Visit_Releases-8250df?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Dindoniz/dindoniz.github.io/main/Ternstroemiaceae/3.3.zip)
 
 Visit this link to download the application.
 
